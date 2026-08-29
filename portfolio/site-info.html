@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site info — Swati Sachdeva</title>
+<meta name="description" content="How this site was built: the stack, the design system, and the process behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Swati Sachdeva</a>
+    <ul class="links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="site-info.html" aria-current="page">Site info</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="page-header wrap">
+    <h1>How I built this</h1>
+    <p class="dek">No page-builder. Every page here is hand-written, one file at a time — this is the system underneath it.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">01</p>
+      <h2 class="section-title">The stack</h2>
+      <div class="prose">
+        <p><strong>Built with</strong> — hand-written HTML &amp; CSS. No framework, no build step, no bundler. A little vanilla JavaScript for the nav state and the scroll reveals.</p>
+        <p><strong>Hosting</strong> — deployed on Vercel, straight from this repo. Every push gets a preview URL for free.</p>
+        <p><strong>Type</strong> — Fraunces for headlines, Inter for everything you read and every label.</p>
+        <p><strong>Analytics</strong> — TODO (Swati): pick a privacy-respecting option (Microsoft Clarity or Plausible), anonymised and aggregate. No ad trackers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">02</p>
+      <h2 class="section-title">The design system</h2>
+      <p class="section-summary">One file is the source of truth. Every colour, size, space, radius and easing comes from a single <code>tokens.css</code> — one warm neutral ground, one accent, tints derived from it, never a pile of one-off colours.</p>
+
+      <div class="swatches">
+        <button class="swatch" type="button" data-value="#F6EEE0"><span class="chip" style="background:#F6EEE0"></span><span class="label">paper<b>#F6EEE0</b></span></button>
+        <button class="swatch" type="button" data-value="#241B16"><span class="chip" style="background:#241B16"></span><span class="label">ink<b>#241B16</b></span></button>
+        <button class="swatch" type="button" data-value="#B72E22"><span class="chip" style="background:#B72E22"></span><span class="label">brick (accent)<b>#B72E22</b></span></button>
+        <button class="swatch" type="button" data-value="#8B4636"><span class="chip" style="background:#8B4636"></span><span class="label">rust<b>#8B4636</b></span></button>
+        <button class="swatch" type="button" data-value="#E7D9C0"><span class="chip" style="background:#E7D9C0"></span><span class="label">sand (surface)<b>#E7D9C0</b></span></button>
+        <button class="swatch" type="button" data-value="#7A6A57"><span class="chip" style="background:#7A6A57"></span><span class="label">muted<b>#7A6A57</b></span></button>
+      </div>
+      <p class="prose" style="font-size:13px;color:var(--muted);">tap a colour to copy it</p>
+
+      <div class="callout">
+        <span class="label">Type scale — named by role, not by pixel</span>
+        <div class="prose">
+          <p><code>--fs-giant</code> the hero headline · <code>--fs-h1</code> section titles · <code>--fs-h2</code> sub-heads · <code>--fs-h4</code> lead paragraphs</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="label">Spacing — 8-pt scale</span>
+        <div class="ladder">
+          <div class="step" style="width:4px;height:24px;">4</div>
+          <div class="step" style="width:8px;height:24px;">8</div>
+          <div class="step" style="width:16px;height:24px;"></div>
+          <div class="step" style="width:24px;height:24px;">24</div>
+          <div class="step" style="width:32px;height:24px;">32</div>
+          <div class="step" style="width:48px;height:24px;">48</div>
+          <div class="step" style="width:64px;height:24px;">64</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="label">Radius — one ladder</span>
+        <div class="ladder">
+          <div class="step" style="width:40px;height:40px;border-radius:8px;">8</div>
+          <div class="step" style="width:40px;height:40px;border-radius:14px;">14</div>
+          <div class="step" style="width:40px;height:40px;border-radius:18px;">18</div>
+          <div class="step" style="width:40px;height:40px;border-radius:26px;">26</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="label">Motion — one ease</span>
+        <div class="prose"><p><code>cubic-bezier(.22, 1, .36, 1)</code>, 420ms. The same curve everywhere something moves.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">03</p>
+      <h2 class="section-title">The signature element</h2>
+      <div class="callout">
+        <span class="label">Not built yet</span>
+        <div class="prose"><p>TODO (Swati + Claude): one obsessed-over interactive moment, the way a single retinting sky carries an entire homepage elsewhere. The proposal on the table: a drag-able dial on the homepage that moves between "opaque" and "legible," echoing the Android Auto case study's question — can AI be trustworthy without showing its work? Confirm, swap it for a different idea, or skip it for v1.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">04</p>
+      <h2 class="section-title">From the ground up</h2>
+      <div class="prose">
+        <p><strong>Start with the words, not the layout.</strong> Every case study begins as a brain-dump against a fixed set of questions — Snapshot, Question, Context, Process, Decisions, Outcome, Reflection, Next. The design comes after, in service of it.</p>
+        <p><strong>One tokens file, before anything else.</strong> Colour, type, spacing and motion decided once, so nothing drifts as more pages get added.</p>
+        <p><strong>Hand-write it, keep it flat.</strong> Plain HTML and CSS a browser reads directly. No framework to outgrow, no build to break.</p>
+        <p><strong>Make one thing sing per page.</strong> One idea, obsessed over, beats ten that are merely fine.</p>
+      </div>
+
+      <div class="callout">
+        <span class="label">Made with AI, directed by me</span>
+        <div class="prose"><p>Claude Code helped write and iterate on this site — the HTML, the CSS, the scaffolding you're looking at right now. The concept, the research behind the case studies, the writing, the taste, and the final call on every pixel are Swati's. TODO (Swati): rewrite this paragraph in your own words once you've actually made a few of those final calls yourself.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <h2>Say hi</h2>
+    <div class="grid">
+      <div class="field">
+        <div class="label">Email</div>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+      <div class="field">
+        <div class="label">LinkedIn</div>
+        <a href="#" target="_blank" rel="noopener">linkedin.com/in/swatisachdeva</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
